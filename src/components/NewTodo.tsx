@@ -1,0 +1,23 @@
+import { useRef } from "react"
+
+const NewTodo = () => {
+  const inputRef = useRef<HTMLInputElement>(null)
+
+  const submitHandler = (e: React.SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const submittedText = inputRef.current!.value
+    if (submittedText.trim().length === 0) {
+      return
+    }
+    //add to list of todos
+  }
+
+  return (
+    <form onSubmit={submitHandler}>
+      <label htmlFor="text">Todo Text</label>
+      <input type="text" id="text" ref={inputRef} />
+      <button>Submit</button>
+    </form>
+  )
+}
+export default NewTodo;
