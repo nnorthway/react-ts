@@ -1,6 +1,6 @@
 import { useRef } from "react"
 
-const NewTodo = () => {
+const NewTodo: React.FC<{onAdd: (text: string) => void}> = (props) => {
   const inputRef = useRef<HTMLInputElement>(null)
 
   const submitHandler = (e: React.SubmitEvent<HTMLFormElement>) => {
@@ -9,7 +9,7 @@ const NewTodo = () => {
     if (submittedText.trim().length === 0) {
       return
     }
-    //add to list of todos
+    props.onAdd(submittedText)
   }
 
   return (
