@@ -1,14 +1,22 @@
+import { useContext } from "react"
+
+import { TodosContext } from "../store/todos-context.tsx"
+
 import React from 'react'
-import Todo from "../models/Todo"
 import TodoItem from "./TodoItem"
 import styles from "./Todos.module.css"
 
-const Todos: React.FC<{items: Todo[], onRemove: (id: string) => void}> = (props) => {
+const Todos: React.FC = () => {
+  const todosCxt = useContext(TodosContext)
   return (
     <>
       <ul className={styles.todos}>
-        {props.items.map((el) => {
-          return <TodoItem text={el.text} key={el.id} id={el.id} removeHandler={props.onRemove.bind(null, el.id)} />
+        {todosCxt.items.map((el) => {
+          return <TodoItem 
+            text={el.text} 
+            key={el.id} 
+            id={el.id} 
+            removeHandler={todosCxt.removeTodo.bind(null, el.id)} />
         })}
       </ul>
     </>

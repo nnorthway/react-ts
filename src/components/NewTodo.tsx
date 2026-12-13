@@ -1,8 +1,10 @@
-import { useRef } from "react"
+import { useRef, useContext } from "react"
 
+import { TodosContext } from "../store/todos-context.tsx"
 import styles from "./NewTodo.module.css"
 
-const NewTodo: React.FC<{onAdd: (text: string) => void}> = (props) => {
+const NewTodo: React.FC = () => {
+  const todosCxt = useContext(TodosContext)
   const inputRef = useRef<HTMLInputElement>(null)
 
   const submitHandler = (e: React.SubmitEvent<HTMLFormElement>) => {
@@ -11,7 +13,7 @@ const NewTodo: React.FC<{onAdd: (text: string) => void}> = (props) => {
     if (submittedText.trim().length === 0) {
       return
     }
-    props.onAdd(submittedText)
+    todosCxt.addTodo(submittedText)
   }
 
   return (
