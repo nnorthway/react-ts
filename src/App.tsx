@@ -12,10 +12,15 @@ function App() {
       return prevState.concat(newTodo)
     })
   }
+  const removeTodoHandler = (todoId: string) => {
+    setTodos((prevState) => {
+      return prevState.filter((todo) => todo.id != todoId)
+    })
+  }
   return (
     <>
       <NewTodo onAdd={addTodoHandler} />
-      <Todos items={todos} />
+      <Todos items={todos} onRemove={removeTodoHandler} />
     </>
   )
 }
